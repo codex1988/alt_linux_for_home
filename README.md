@@ -38,7 +38,7 @@ python3 -m http.server 8000
 
 ## Публикация
 
-Сайт публикуется из ветки `main` через GitHub Pages: **Settings → Pages → Deploy from a branch → main / (root)**. Файл `.nojekyll` уже добавлен. После включения страница будет доступна по адресу:
+Чтобы открыть сайт как веб-страницу, включите GitHub Pages: **Settings → Pages → Deploy from a branch → main / (root)**. Файл `.nojekyll` уже добавлен. После включения страница будет доступна по адресу:
 
 ```text
 https://codex1988.github.io/alt_linux_for_home/
