@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALT Linux для дома</title>
+<meta name="description" content="Какой дистрибутив ALT выбрать, как установить и что делать после установки.">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f2;--card:#fff;--ink:#17261f;--soft:#52655b;--sage:#2f6b52;--line:#cbd8cf;--sun:#f2c14e;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#101a15;--card:#18261f;--ink:#e6efe9;--soft:#9fb3a7;--sage:#83c5a5;--line:#2c4237}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "PT Sans",system-ui,sans-serif}
+.w{max-width:820px;margin:auto;padding:0 20px}
+a{color:var(--sage)}
+header{background:#1f4a39;color:#fff;padding:28px 0 64px}
+header a{color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:20px;font-size:16px}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.2}
+h1{font-size:clamp(2.3rem,7vw,4rem);margin:56px 0 16px}
+header p{max-width:34em;font-size:1.2rem}
+.btn{display:inline-block;margin-top:12px;padding:12px 22px;border-radius:6px;background:var(--sun);color:#17261f;font-weight:700;text-decoration:none}
+header .btn{color:#17261f}
+section{padding-top:56px}
+h2{font-size:1.9rem;margin:0 0 20px}
+dl{margin:0;border-top:2px solid var(--sage)}
+dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:700}dd{margin:0}
+ol{padding-left:1.3em}li{margin-bottom:10px}
+pre{background:#0f1f18;color:#d7eade;padding:16px;border-radius:6px;overflow-x:auto;font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+footer{margin-top:64px;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:16px}
+@media(max-width:560px){dl div{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<nav><a href="#about">О системе</a><a href="#choose">Выбор</a><a href="#install">Установка</a><a href="#after">После установки</a><a href="#faq">Вопросы</a></nav>
+<h1>ALT Linux для домашнего компьютера</h1>
+<p>Российский дистрибутив Linux для учёбы, работы и отдыха. Для частных лиц его можно использовать бесплатно.</p>
+<a class="btn" href="https://getalt.org/ru/">Скачать с getalt.org</a>
+</div></header>
+
+<main class="w">
+<section id="about">
+<h2>Что это за система</h2>
+<p>ALT развивают команда ALT Linux Team и компания «Базальт СПО». Пакеты здесь в формате RPM, а управляются они через APT. Актуальная стабильная ветка репозитория называется p11.</p>
+<p>Дома в ней можно пользоваться браузером и почтой, работать с документами, фото, видео и музыкой.</p>
+</section>
+
+<section id="choose">
+<h2>Какой вариант выбрать</h2>
+<dl>
+<div><dt>Альт Рабочая станция</dt><dd>Основной настольный вариант с GNOME. Подойдёт, если нравится современный и лаконичный интерфейс.</dd></div>
+<div><dt>Альт Рабочая станция К</dt><dd>Вариант с KDE Plasma. Привычная панель и много настроек.</dd></div>
+<div><dt>Simply Linux</dt><dd>Простая система с лёгким окружением Xfce. Хороший выбор для старого компьютера.</dd></div>
+<div><dt>Альт Образование</dt><dd>Набор для учёбы, с KDE Plasma или Xfce.</dd></div>
+</dl>
+</section>
+
+<section id="install">
+<h2>Как установить</h2>
+<ol>
+<li>Сохраните важные файлы на другой диск.</li>
+<li>Скачайте ISO-образ и сверьте контрольную сумму.</li>
+<li>Запишите образ на флешку, например через ALT Media Writer, balenaEtcher или Ventoy.</li>
+<li>Загрузитесь с флешки. Меню выбора загрузки обычно открывается клавишей F8, F11 или F12.</li>
+<li>Попробуйте Live-режим: проверьте Wi-Fi, звук и экран.</li>
+<li>Запустите установку. Внимательно отнеситесь к разметке диска: она может стереть данные.</li>
+</ol>
+</section>
+
+<section id="after">
+<h2>Что сделать после установки</h2>
+<p>Обновите систему. Команды выполняются от root:</p>
+<pre><code>su -
+apt-get update
+apt-get dist-upgrade
+update-kernel
+reboot</code></pre>
+<p>Программы устанавливаются так:</p>
+<pre><code>apt-cache search vlc
+apt-get install vlc</code></pre>
+</section>
+
+<section id="faq">
+<h2>Частые вопросы</h2>
+<details><summary>Можно ли оставить Windows?</summary><p>Да, системы можно поставить рядом. Перед этим сделайте резервную копию и освободите место на диске.</p></details>
+<details><summary>Запустятся ли программы для Windows?</summary><p>Часть запускается через Wine, но не все. Проверьте нужные программы заранее или подберите замену.</p></details>
+<details><summary>Где искать помощь?</summary><p>В <a href="https://www.altlinux.org/">вики ALT Linux</a> и на <a href="https://forum.altlinux.org/">форуме сообщества</a>.</p></details>
+</section>
+</main>
+
+<footer><div class="w">Неофициальный сайт об ALT Linux. <a href="https://github.com/codex1988/alt_linux_for_home">Исходный код на GitHub</a></div></footer>
+</body>
+</html>
